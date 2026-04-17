@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: tlias-web-ai-project
+  datasource:
+    url: jdbc:mysql://localhost:3307/tlias_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8080
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true

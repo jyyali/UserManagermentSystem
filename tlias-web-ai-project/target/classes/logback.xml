@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 1. 控制台输出 Appender -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <!-- 格式化输出：%d日期，%thread线程名，%-5level级别，%logger日志器名，%msg消息，%n换行 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>
+            <!-- 编码格式，默认即可 -->
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+<!--    &lt;!&ndash; 系统文件输出 &ndash;&gt;-->
+<!--    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">-->
+<!--        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">-->
+<!--            &lt;!&ndash; 日志文件输出的文件名，%i表示序号 &ndash;&gt;-->
+<!--            <FileNamePattern>D:/tlias-%d{yyyy-MM-dd}-%i.log</FileNamePattern>-->
+<!--            &lt;!&ndash; 最多保留的历史日志文件数量 &ndash;&gt;-->
+<!--            <MaxHistory>30</MaxHistory>-->
+<!--            &lt;!&ndash; 最大文件大小，超过这个大小会触发滚动到新文件，默认为 10MB &ndash;&gt;-->
+<!--            <maxFileSize>10MB</maxFileSize>-->
+<!--        </rollingPolicy>-->
+
+<!--        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">-->
+<!--            &lt;!&ndash;格式化输出：%d 表示日期，%thread 表示线程名，%-5level 表示级别从左显示5个字符宽度，%logger{50} 表示最长50，%msg 表示日志消息，%n 表示换行符 &ndash;&gt;-->
+<!--            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n</pattern>-->
+<!--        </encoder>-->
+<!--    </appender>-->
+
+    <!-- 3. 根日志级别配置 -->
+    <root level="INFO">
+        <!-- 引用控制台输出 -->
+        <appender-ref ref="STDOUT" />
+<!--        &lt;!&ndash; 引用文件输出 &ndash;&gt;-->
+<!--        <appender-ref ref="FILE" />-->
+    </root>
+
+</configuration>
